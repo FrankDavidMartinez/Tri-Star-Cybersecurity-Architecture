@@ -16,19 +16,22 @@
             margin: 0;
             padding: 16px;
         }
+        #base-image {
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+        }
         .glass-box {
             position: absolute;
             cursor: pointer;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 1px solid rgba(0, 243, 255, 0.25);
+            border: 1px solid rgba(0, 243, 255, 0.35);
             background: transparent;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
         }
         .glass-box:hover {
-            transform: scale(1.06);
             z-index: 50;
-            border-color: rgba(0, 243, 255, 0.9);
-            background: rgba(0, 243, 255, 0.12);
-            box-shadow: 0 0 28px rgba(0, 243, 255, 0.55), inset 0 0 12px rgba(0, 243, 255, 0.25);
+            border-color: #00f3ff;
+            background-color: rgba(0, 243, 255, 0.08);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.5), inset 0 0 10px rgba(0, 243, 255, 0.2);
         }
         .popup-preview {
             position: absolute;
@@ -43,7 +46,6 @@
             width: 320px;
             color: white;
             font-family: monospace;
-            backdrop-filter: blur(12px);
         }
     </style>
 </head>
