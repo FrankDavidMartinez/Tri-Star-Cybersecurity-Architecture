@@ -64,9 +64,18 @@
 
     <div id="stage" class="relative w-[1280px] h-[720px] shadow-2xl border border-cyan-500/30 rounded-xl overflow-hidden select-none">
         <!-- Background Image -->
-        <img src="./Tri-Star-Cybersecurity-Architecture-Dashboard-v3.jpeg" alt="Tri-Star Cybersecurity Architecture ERM Hologram" class="w-full h-full object-cover" id="base-image">
+        <img
+            src="./Tri-Star-Cybersecurity-Architecture-Dashboard-v3.jpeg"
+            alt="Tri-Star Cybersecurity Architecture ERM Hologram"
+            class="w-full h-full object-cover"
+            id="base-image"
+            onerror="this.style.display='none'; document.getElementById('img-err').style.display='flex';"
+        >
+        <div id="img-err" style="display:none;" class="w-full h-full items-center justify-center bg-slate-950 text-cyan-300 font-mono text-sm p-6 text-center">
+            Background image not found at ./Tri-Star-Cybersecurity-Architecture-Dashboard-v3.jpeg — verify the file is committed in the same folder with matching filename and extension.
+        </div>
 
-        <!-- Interactive Hotspot 1: Top Management & Governance Plane Banner -->
+        <!-- Hotspot 1: Top Management & Governance Plane Banner -->
         <div class="glass-box rounded-lg" style="top: 2%; left: 30%; width: 40%; height: 17%;" onclick="togglePin(event, this, 'pop-erm')" onmousemove="positionPopup(event, this, 'pop-erm')" onmouseleave="hidePopup(this, 'pop-erm')">
             <div id="pop-erm" class="popup-preview">
                 <h3 class="text-cyan-400 font-bold border-b border-cyan-500/50 pb-1 mb-2">MANAGEMENT &amp; GOVERNANCE PLANE (K-12 &amp; CISO)</h3>
@@ -78,7 +87,7 @@
             </div>
         </div>
 
-        <!-- Interactive Hotspot 2: Far Left Top (Tri-Star Plan Phase 1 & Data Plane Input Telemetry) -->
+        <!-- Hotspot 2: Far Left Top (Tri-Star Plan Phase 1 & Data Plane Input Telemetry) -->
         <div class="glass-box rounded-md" style="top: 20%; left: 2.5%; width: 17.5%; height: 49%;" onclick="togglePin(event, this, 'pop-tristar')" onmousemove="positionPopup(event, this, 'pop-tristar')" onmouseleave="hidePopup(this, 'pop-tristar')">
             <div id="pop-tristar" class="popup-preview">
                 <h3 class="text-cyan-400 font-bold border-b border-cyan-500/50 pb-1 mb-2">TRI-STAR PLAN: OPERATIONAL (PHASE 1)</h3>
@@ -90,7 +99,7 @@
             </div>
         </div>
 
-        <!-- Interactive Hotspot 3: Far Left Bottom (Core Regulatory Frameworks & Governing Bodies) -->
+        <!-- Hotspot 3: Far Left Bottom (Core Regulatory Frameworks & Governing Bodies) -->
         <div class="glass-box rounded-md" style="top: 71%; left: 2.5%; width: 17.5%; height: 26%;" onclick="togglePin(event, this, 'pop-frameworks')" onmousemove="positionPopup(event, this, 'pop-frameworks')" onmouseleave="hidePopup(this, 'pop-frameworks')">
             <div id="pop-frameworks" class="popup-preview">
                 <h3 class="text-cyan-400 font-bold border-b border-cyan-500/50 pb-1 mb-2">CORE REGULATORY FRAMEWORKS</h3>
@@ -107,10 +116,150 @@
             </div>
         </div>
 
-        <!-- Interactive Hotspot 4: Second Column Left (Critical Tier-1 Assets: SIS / ERP / Payroll) -->
+        <!-- Hotspot 4: Second Column Left (Critical Tier-1 Assets: SIS / ERP / Payroll) -->
         <div class="glass-box rounded-md" style="top: 20%; left: 21%; width: 15%; height: 49%;" onclick="togglePin(event, this, 'pop-sis')" onmousemove="positionPopup(event, this, 'pop-sis')" onmouseleave="hidePopup(this, 'pop-sis')">
             <div id="pop-sis" class="popup-preview">
                 <h3 class="text-cyan-400 font-bold border-b border-cyan-500/50 pb-1 mb-2">CRITICAL TIER-1 ASSETS (SIS / ERP / PAYROLL)</h3>
                 <ul class="text-xs text-gray-300 space-y-1.5">
                     <li><strong class="text-cyan-300">Crown-Jewel BIA Workloads:</strong> Protects K-12 Student Information Systems (FERPA) and District Payroll alongside enterprise ERP, HR, and regulated financial databases.</li>
-                    <li><strong class="text-cyan-300">[PEP ENFORCED] Micro-Perimeter:</strong>
+                    <li><strong class="text-cyan-300">[PEP ENFORCED] Micro-Perimeter:</strong> Isolates high-consequence data stores behind identity-verified tunnels with zero implicit LAN trust.</li>
+                    <li><strong class="text-cyan-300">Quantified Risk Anchor:</strong> Lowering ARO and Single Loss Expectancy (SLE) on Tier-1 systems drives measurable ALE reduction.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Hotspot 5: Center ERM Nexus & Control Plane (PDP Core) -->
+        <div class="glass-box rounded-xl" style="top: 23%; left: 37.5%; width: 34.5%; height: 48%;" onclick="togglePin(event, this, 'pop-nexus')" onmousemove="positionPopup(event, this, 'pop-nexus')" onmouseleave="hidePopup(this, 'pop-nexus')">
+            <div id="pop-nexus" class="popup-preview">
+                <h3 class="text-cyan-400 font-bold border-b border-cyan-500/50 pb-1 mb-2">ERM CENTRAL NEXUS &amp; CONTROL PLANE</h3>
+                <ul class="text-xs text-gray-300 space-y-1.5">
+                    <li><strong class="text-cyan-300">Policy Decision Point (PDP) Core:</strong> Evaluates identity, device posture, and real-time threat indicators to authorize or deny access decisions.</li>
+                    <li><strong class="text-cyan-300">PDP → PEP Enforcement Bridge:</strong> Passes continuous trust decisions down to the Policy Enforcement Point (PEP) at the network and application edge.</li>
+                    <li><strong class="text-cyan-300">Optimal Risk Balance:</strong> Maintains <em>Risk Mitigation: Optimal</em> by aligning Cost of Mitigation against quantified ROSI.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Hotspot 6: Right Side ISACA CMMI Maturity Staircase -->
+        <div class="glass-box rounded-md" style="top: 20%; left: 73%; width: 24.5%; height: 40%;" onclick="togglePin(event, this, 'pop-maturity')" onmousemove="positionPopup(event, this, 'pop-maturity')" onmouseleave="hidePopup(this, 'pop-maturity')">
+            <div id="pop-maturity" class="popup-preview">
+                <h3 class="text-cyan-400 font-bold border-b border-cyan-500/50 pb-1 mb-2">ISACA CMMI MATURITY &amp; CISA ZTMM</h3>
+                <ul class="text-xs text-gray-300 space-y-1">
+                    <li><strong class="text-cyan-300">Level 1 — Initial:</strong> Ad-hoc, reactive controls.</li>
+                    <li><strong class="text-cyan-300">Level 2 — Managed:</strong> Project-level policies &amp; basic tracking.</li>
+                    <li><strong class="text-cyan-300">Level 3 — Defined:</strong> Standardized district/enterprise ZTNA baselines (Capability Level 3 verified for cyber insurance underwriting).</li>
+                    <li><strong class="text-cyan-300">Level 4 — Quantitatively Managed:</strong> Data-driven risk treatment via ALE, SLE, KRIs &amp; ROSI.</li>
+                    <li><strong class="text-cyan-300">Level 5 — Optimizing:</strong> Continuous automation, posture drift self-healing &amp; CISA ZTMM Optimal resilience.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Hotspot 7: Right Side Reserved Expansion Module -->
+        <div class="glass-box rounded-md" style="top: 62%; left: 79%; width: 18.5%; height: 35%;" onclick="togglePin(event, this, 'pop-blank')" onmousemove="positionPopup(event, this, 'pop-blank')" onmouseleave="hidePopup(this, 'pop-blank')">
+            <div id="pop-blank" class="popup-preview">
+                <h3 class="text-cyan-400 font-bold border-b border-cyan-500/50 pb-1 mb-2">RESERVED EXPANSION MODULE</h3>
+                <ul class="text-xs text-gray-300 space-y-1.5">
+                    <li><strong class="text-cyan-300">Modular Telemetry Ports:</strong> Pre-architected integration hooks for cloud perimeter logging, OT/fleet systems, and future API feeds.</li>
+                    <li><strong class="text-cyan-300">Vendor-Agnostic Scale:</strong> Supports brownfield onboarding of new campuses or SaaS workloads without re-architecting core policy.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Hotspot 8: Bottom Zero Trust Data & Enforcement Plane (PEP) Pipeline -->
+        <div class="glass-box rounded-md" style="top: 74%; left: 21%; width: 57%; height: 23%;" onclick="togglePin(event, this, 'pop-ztna')" onmousemove="positionPopup(event, this, 'pop-ztna')" onmouseleave="hidePopup(this, 'pop-ztna')">
+            <div id="pop-ztna" class="popup-preview">
+                <h3 class="text-cyan-400 font-bold border-b border-cyan-500/50 pb-1 mb-2">ZERO TRUST DATA &amp; ENFORCEMENT PLANE (PEP)</h3>
+                <ul class="text-xs text-gray-300 space-y-1.5">
+                    <li><strong class="text-cyan-300">1. IAM &amp; FIDO2 / MFA:</strong> Phishing-resistant identity verification before session initiation.</li>
+                    <li><strong class="text-cyan-300">2. Policy Decision Point (PDP) [Control Plane]:</strong> Context-aware policy engine evaluates identity, device health, and risk posture per request.</li>
+                    <li><strong class="text-cyan-300">3. Device Posture &amp; Telemetry:</strong> Real-time CrowdStrike EDR and Aruba ClearPass NAC signals feed continuous trust scoring.</li>
+                    <li><strong class="text-cyan-300">4. Policy Enforcement Point (PEP) [Data Plane]:</strong> Cloudflare Zero Trust Gateway &amp; encrypted Tunnels enforce PDP decisions at the micro-perimeter.</li>
+                    <li><strong class="text-cyan-300">5. Continuous Monitoring &amp; Logging:</strong> SIEM analytics plus Python &amp; PowerShell scripts detect posture drift and trigger automated containment.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let pinnedBox = null;
+
+    function placePopup(e, box, popup) {
+        const rect = box.getBoundingClientRect();
+        let left = e.clientX - rect.left + 20;
+        let top = e.clientY - rect.top - 40;
+
+        if (rect.left + left + 385 > window.innerWidth) {
+            left = e.clientX - rect.left - 395;
+        }
+        if (rect.top + top + popup.offsetHeight > window.innerHeight) {
+            top = e.clientY - rect.top - popup.offsetHeight - 10;
+        }
+        if (rect.top + top < 8) {
+            top = 8 - rect.top;
+        }
+
+        popup.style.left = left + 'px';
+        popup.style.top = top + 'px';
+    }
+
+    function positionPopup(e, box, id) {
+        if (pinnedBox && pinnedBox !== box) return;
+        if (pinnedBox === box) return;
+        const popup = document.getElementById(id);
+        popup.style.display = 'block';
+        placePopup(e, box, popup);
+    }
+
+    function hidePopup(box, id) {
+        if (pinnedBox === box) return;
+        const popup = document.getElementById(id);
+        if (popup) {
+            popup.style.display = 'none';
+        }
+    }
+
+    function togglePin(e, box, id) {
+        e.stopPropagation();
+        const popup = document.getElementById(id);
+
+        if (pinnedBox === box) {
+            box.classList.remove('pinned');
+            popup.style.display = 'none';
+            pinnedBox = null;
+            return;
+        }
+
+        if (pinnedBox) {
+            pinnedBox.classList.remove('pinned');
+            const prevPopup = pinnedBox.querySelector('.popup-preview');
+            if (prevPopup) prevPopup.style.display = 'none';
+        }
+
+        pinnedBox = box;
+        box.classList.add('pinned');
+        popup.style.display = 'block';
+        placePopup(e, box, popup);
+    }
+
+    document.addEventListener('click', () => {
+        if (pinnedBox) {
+            pinnedBox.classList.remove('pinned');
+            const prevPopup = pinnedBox.querySelector('.popup-preview');
+            if (prevPopup) prevPopup.style.display = 'none';
+            pinnedBox = null;
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && pinnedBox) {
+            pinnedBox.classList.remove('pinned');
+            const prevPopup = pinnedBox.querySelector('.popup-preview');
+            if (prevPopup) prevPopup.style.display = 'none';
+            pinnedBox = null;
+        }
+    });
+</script>
+
+</body>
+</html>
