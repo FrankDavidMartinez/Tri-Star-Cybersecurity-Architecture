@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Risk Management - Interactive Magnification</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #030816;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 16px;
+        }
+        #base-image {
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+        }
+        .glass-box {
+            position: absolute;
+            cursor: pointer;
+            border: 1px solid rgba(0, 243, 255, 0.35);
+            background: transparent;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        .glass-box:hover,
+        .glass-box.pinned {
+            z-index: 50;
+            border-color: #00f3ff;
+            background-color: rgba(0, 243, 255, 0.08);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.5), inset 0 0 10px rgba(0, 243, 255, 0.2);
+        }
+        .popup-preview {
+            position: absolute;
+            display: none;
+            pointer-events: none;
+            z-index: 100;
+            background: rgba(5, 13, 30, 0.96);
+            border: 2px solid #00f3ff;
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.7);
+            border-radius: 8px;
+            padding: 16px;
+            width: 360px;
+            color: white;
+            font-family: monospace;
+        }
+        .glass-box.pinned .popup-preview {
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="flex flex-col items-center gap-3">
+    <div class="w-[1280px] flex justify-between items-center text-xs font-mono text-cyan-300">
+        <span>TRI-STAR PLAN // ERM HOLOGRAM <span class="text-cyan-500/80">(Hover to inspect • Click zone to pin • ESC to close)</span></span>
+        <a href="https://frankdavidmartinez.github.io/Tri-Star-Cybersecurity-Architecture/" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded border border-cyan-500/50 bg-cyan-950/50 hover:bg-cyan-900/60 transition">
+            Open Tri-Star Plan Documentation →
+        </a>
+    </div>
+
+    <div id="stage" class="relative w-[1280px] h-[720px] shadow-2xl border border-cyan-500/30 rounded-xl overflow-hidden select-none">
+        <!-- Background Image -->
+        <img src="./Tri-Star%20Cybersecurity_Architecture_Dashboard2_.jpeg" alt="Tri-Star Cybersecurity Architecture ERM Hologram" class="w-full h-full object-cover" id="base-image">
+
+        <!-- Interactive Hotspot 1: Top ERM Header Banner (Dual K-12 & Enterprise/CISO Governance) -->
+        <div class="glass-box rounded-lg" style="top: 2%; left: 32%; width: 36%; height: 15%;" onclick="togglePin(event, this, 'pop-erm')" onmousemove="positionPopup(event, this, 'pop-erm')" onmouseleave="hidePopup(this, 'pop-erm')">
+            <div id="pop-erm" class="popup-preview">
+                <h3 class="text-cyan-400 font-bold border-b border-cyan-500/50 pb-1 mb-2">ENTERPRISE RISK MANAGEMENT (K-12 &amp; CISO)</h3>
+                <ul class="text-xs text-gray-300 space-y-1.5">
+                    <li><strong class="text-cyan-300">Dual Governance Core:</strong> Aligns NIST CSF 2.0 (Govern), Texas CSF (DIR/TCF), and CISA ZTMM/CPGs for both K-12 Boards of Trustees and Enterprise Audit Committees.</li>
+                    <li><strong class="text-cyan-300">Financial Risk Metrics:</strong> Translates operational telemetry into ALE, SLE, ARO, Cost of Mitigation, and ROSI/SROI to justify budgets and grants.</li>
+                    <li><strong class="text-cyan-300">Brownfield Maturity:</strong> Phased 3–5 year CISA CMMI/C2M2 progression engineered to lower cyber insurance premiums without rip-and-replace CapEx.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Interactive Hotspot 2: Far Left Top (Tri-Star Plan Heatmap & Operational Telemetry) -->
+        <div class="glass-box rounded-md" style="top: 19%; left: 3%; width: 17%; height: 49%;" onclick="togglePin(event, this, 'pop-tristar')" onmousemove="positionPopup(event, this, 'pop-tristar')" onmouseleave="hidePopup(this, 'pop-tristar')">
+            <div id="pop-tristar" class="popup-preview">
+                <h3 class="text-cyan-400 font-bold border-b border-cyan-500/50 pb-1 mb-2">TRI-STAR PLAN: OPERATIONAL (Phase 1)</h3>
+                <ul class="text-xs text-gray-300 space-y-1.5">
+                    <li><strong class="text-cyan-300">Thermal Risk Heatmap:</strong> Maps Threat Likelihood (vertical) against Business Impact / BIA criticality (horizontal)—red/amber cells prioritize immediate mitigation.</li>
+                    <li><strong class="text-cyan-300">Micro-Segmentation:</strong> Enforces Zero Trust lateral-movement containment across campus and enterprise VLANs.</li>
+                    <li><strong class="text-cyan-300">Live Telemetry:</strong> Combines Layer 7 edge defense (Cloudflare) with real-time endpoint posture (CrowdStrike).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Interactive Hotspot 3: Far Left Bottom (Core Regulatory Frameworks) -->
+        <div class="glass-box rounded-md" style="top: 70%; left: 3%; width: 17%; height: 27%;" onclick="togglePin(event, this, 'pop-frameworks')" onmousemove="positionPopup(event, this, 'pop-frameworks')" onmouseleave="hidePopup(this, 'pop-frameworks')">
+            <div id="pop-frameworks" class="popup-preview">
+                <h3 class="text-cyan-400 font-bold border-b border-cyan-500/50 pb-1 mb-2">CORE REGULATORY FRAMEWORKS</h3>
+                <p class="text-xs text-cyan-200 mb-1.5">Cross-mapped control baselines &amp; audit readiness:</p>
+                <ul class="text-xs text-gray-300 space-y-1">
+                    <li>• NIST CSF (Ver 2.0) &amp; NIST SP 800-207 (ZTA)</li>
+                    <li>• Texas CSF (DIR / TCF Governance)</li>
+                    <li>• ISO/IEC 27001 &amp; COBIT 2019</li>
+                    <li>• CIS Controls v8 &amp; CMMC 2.0</li>
+                    <li>• CISA ZTMM &amp; CISA CPGs v2.0</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Interactive Hotspot 4: Second Column Left (Critical Tier-1 Assets: SIS / ERP / Payroll) -->
+        <div class="glass-box rounded-md" style="top: 19%; left: 21%; width: 16%; height: 49%;" onclick="togglePin(event, this, 'pop-sis')" onmousemove="positionPopup(event, this, 'pop-sis')" onmouseleave="hidePopup(this, 'pop-sis')">
+            <div id="pop-sis" class="popup-preview">
+                <h3 class="text-cyan-400 font-bold border-b border-cyan-500/50 pb-1 mb-2">CRITICAL TIER-1 ASSETS (SIS / ERP / PAYROLL)</h3>
+                <ul class="text-xs text-gray-300 space-y-1.5">
+                    <li><strong class="text-cyan-300">Crown-Jewel BIA Workloads:</strong> Protects K-12 Student Information Systems (FERPA) and District Payroll alongside enterprise ERP, HR, and regulated financial databases.</li>
+                    <li><strong class="text-cyan-300">PEP Micro-Perimeter:</strong> Isolates high-consequence data stores behind identity-verified tunnels with zero implicit LAN trust.</li>
+                    <li><strong class="text-cyan-300">Quantified Risk Anchor:</strong> Reducing ARO and Single Loss Expectancy (SLE) on Tier-1 systems drives measurable ALE reduction.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Interactive Hotspot 5: Center ERM Nexus -->
+        <div class="glass-box rounded-xl" style="top: 22%; left: 39%; width: 32%; height: 48%;" onclick="togglePin(event, this, 'pop-nexus')" onmousemove="positionPopup(event, this, 'pop-nexus')" onmouseleave="hidePopup(this, 'pop-nexus')">
+            <div id="pop-nexus" class="popup-preview">
+                <h3 class="text-cyan-400 font-bold border-b border-cyan-500/50 pb-1 mb-2">ERM CENTRAL NEXUS &amp; CONTROL PLANE</h3>
+                <ul class="text-xs text-gray-300 space-y-1.5">
+                    <li><strong class="text-cyan-300">Risk &amp; Control Mesh:</strong> Synthesizes identity, endpoint, and edge telemetry into unified enterprise risk scoring rather than siloed alerts.</li>
+                    <li><strong class="text-cyan-300">Governance Bridge:</strong> Connects Policy Decision Point (PDP) logic and threat indicators directly to framework compliance and maturity metrics.</li>
+                    <li><strong class="text-cyan-300">Target Posture:</strong> Maintains <em>Risk Mitigation: Optimal</em> by balancing Cost of Mitigation against quantified ROSI.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Interactive Hotspot 6: Right Side Maturity Staircase -->
+        <div class="glass-box rounded-md" style="top: 19%; left: 73%; width: 24%; height: 40%;" onclick="togglePin(event, this, 'pop-maturity')" onmousemove="positionPopup(event, this, 'pop-maturity')" onmouseleave="hidePopup(this, 'pop-maturity')">
+            <div id="pop-maturity" class="popup-preview">
+                <h3 class="text-cyan-400 font-bold border-b border-cyan-500/50 pb-1 mb-2">ELITE MATURITY &amp; BOARD VISIBILITY</h3>
+                <ul class="text-xs text-gray-300 space-y-1.5">
+                    <li><strong class="text-cyan-300">5-Stage Progression:</strong> Tracks advancement from Level 1 (Immature) to Level 5 (Elite Status) aligned with CISA CMMI / C2M2.</li>
+                    <li><strong class="text-cyan-300">Board Visibility Gauge:</strong> Delivers executive-ready KPIs/KRIs on operational resilience and data-driven risk treatment.</li>
+                    <li><strong class="text-cyan-300">Underwriting Leverage:</strong> Verifiable maturity progression supports favorable cyber insurance renewal terms.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Interactive Hotspot 7: Right Side Reserved Expansion Module -->
+        <div class="glass-box rounded-md" style="top: 62%; left: 79%; width: 18%; height: 35%;" onclick="togglePin(event, this, 'pop-blank')" onmousemove="positionPopup(event, this, 'pop-blank')" onmouseleave="hidePopup(this, 'pop-blank')">
+            <div id="pop-blank" class="popup-preview">
+                <h3 class="text-cyan-400 font-bold border-b border-cyan-500/50 pb-1 mb-2">RESERVED EXPANSION MODULE</h3>
+                <ul class="text-xs text-gray-300 space-y-1.5">
+                    <li><strong class="text-cyan-300">Modular Telemetry Ports:</strong> Pre-architected integration hooks for cloud perimeter logging, OT/fleet systems, and future API feeds.</li>
+                    <li><strong class="text-cyan-300">Vendor-Agnostic Scale:</strong> Supports brownfield onboarding of new campuses or SaaS workloads without re-architecting core policy.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Interactive Hotspot 8: Bottom ZTNA Pipeline (With Explicit PEP vs. PDP Breakdown) -->
+        <div class="glass-box rounded-md" style="top: 76%; left: 21%; width: 57%; height: 21%;" onclick="togglePin(event, this, 'pop-ztna')" onmousemove="positionPopup(event, this, 'pop-ztna')" onmouseleave="hidePopup(this, 'pop-ztna')">
+            <div id="pop-ztna" class="popup-preview">
+                <h3 class="text-cyan-400 font-bold border-b border-cyan-500/50 pb-1 mb-2">ZTNA PIPELINE (NIST SP 800-207: PDP → PEP)</h3>
+                <ul class="text-xs text-gray-300 space-y-1.5">
+                    <li><strong class="text-cyan-300">1. Identity &amp; FIDO2 / WebAuthn:</strong> Phishing-resistant strong authentication before session initiation.</li>
+                    <li><strong class="text-cyan-300">2. Device Posture &amp; Telemetry:</strong> Real-time CrowdStrike EDR health and Aruba ClearPass NAC signals feed trust scoring.</li>
+                    <li><strong class="text-cyan-300">3. Policy Decision Point (PDP):</strong> Context-aware policy engine evaluates user identity, device health, and risk context per request to issue an allow, deny, or step-up decision.</li>
+                    <li><strong class="text-cyan-300">4. Policy Enforcement Point (PEP):</strong> Cloudflare Zero Trust Gateway &amp; encrypted Tunnels enforce the PDP decision at the micro-perimeter—blocking lateral movement and unverified sessions.</li>
+                    <li><strong class="text-cyan-300">5. Continuous Monitoring &amp; Automation:</strong> Python &amp; PowerShell scripts stream telemetry, detect posture drift, and trigger automated containment.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let pinnedBox = null;
+
+    function placePopup(e, box, popup) {
+        const rect = box.getBoundingClientRect();
+        let left = e.clientX - rect.left + 20;
+        let top = e.clientY - rect.top - 40;
+
+        if (rect.left + left + 370 > window.innerWidth) {
+            left = e.clientX - rect.left - 380;
+        }
+        if (rect.top + top + popup.offsetHeight > window.innerHeight) {
+            top = e.clientY - rect.top - popup.offsetHeight - 10;
+        }
+        if (rect.top + top < 8) {
+            top = 8 - rect.top;
+        }
+
+        popup.style.left = left + 'px';
+        popup.style.top = top + 'px';
+    }
+
+    function positionPopup(e, box, id) {
+        if (pinnedBox && pinnedBox !== box) return;
+        if (pinnedBox === box) return;
+        const popup = document.getElementById(id);
+        popup.style.display = 'block';
+        placePopup(e, box, popup);
+    }
+
+    function hidePopup(box, id) {
+        if (pinnedBox === box) return;
+        const popup = document.getElementById(id);
+        if (popup) {
+            popup.style.display = 'none';
+        }
+    }
+
+    function togglePin(e, box, id) {
+        e.stopPropagation();
+        const popup = document.getElementById(id);
+
+        if (pinnedBox === box) {
+            box.classList.remove('pinned');
+            popup.style.display = 'none';
+            pinnedBox = null;
+            return;
+        }
+
+        if (pinnedBox) {
+            pinnedBox.classList.remove('pinned');
+            const prevPopup = pinnedBox.querySelector('.popup-preview');
+            if (prevPopup) prevPopup.style.display = 'none';
+        }
+
+        pinnedBox = box;
+        box.classList.add('pinned');
+        popup.style.display = 'block';
+        placePopup(e, box, popup);
+    }
+
+    document.addEventListener('click', () => {
+        if (pinnedBox) {
+            pinnedBox.classList.remove('pinned');
+            const prevPopup = pinnedBox.querySelector('.popup-preview');
+            if (prevPopup) prevPopup.style.display = 'none';
+            pinnedBox = null;
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && pinnedBox) {
+            pinnedBox.classList.remove('pinned');
+            const prevPopup = pinnedBox.querySelector('.popup-preview');
+            if (prevPopup) prevPopup.style.display = 'none';
+            pinnedBox = null;
+        }
+    });
+</script>
+
+</body>
+</html>
